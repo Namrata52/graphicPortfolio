@@ -22,7 +22,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: portfolio-website
+        working-directory: graphic_port
 
     steps:
       - name: Checkout
@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: portfolio-website/package-lock.json
+          cache-dependency-path: graphic_port/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -44,7 +44,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: portfolio-website/dist
+          path: graphic_port/dist
 
   deploy:
     environment:
